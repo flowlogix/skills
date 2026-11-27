@@ -1,13 +1,13 @@
 # Flow Logix Agent Skills
 
-[Agent Skills](https://agentskills.io) for the [Flow Logix](https://github.com/flowlogix/flowlogix) ecosystem: base-pom and the other parent POMs, depchain dependency chains, the starter archetype, and the web and CLI starters.
+[Agent Skills](https://agentskills.io) for creating and maintaining Java projects built with Maven, using tools by [Flow Logix](https://github.com/flowlogix/flowlogix): the JStarter project generator (web, CLI and Maven archetype), the base-pom family of parent POMs, and depchain dependency chains. They specialize in Jakarta EE and Quarkus, but are not limited to them.
 
 ## Skills
 
 | Skill | Covers |
 |-------|--------|
-| [`flowlogix-new-project`](flowlogix-new-project/SKILL.md) | Creating new Jakarta EE projects (Payara, GlassFish or no server) with JStarter. Uses the web starter at start.flowlogix.com, the `jstarter` CLI, or the `com.flowlogix.archetypes:starter` Maven archetype. Includes options such as Shiro, OmniFaces, PrimeFaces, a JPA lazy data model and Arquillian tests. |
-| [`flowlogix-base-pom`](flowlogix-base-pom/SKILL.md) | Configuring, upgrading and troubleshooting builds on the Flow Logix parent POMs (base-pom, infra-pom, payara-pom, glassfish-pom) and `com.flowlogix.depchain` dependency chains. Covers properties, profiles (server-local, server-docker, coverage), JaCoCo, Arquillian, Testcontainers, `server:dev` and adopting a parent in an existing project. |
+| [`flowlogix-new-project`](flowlogix-new-project/SKILL.md) | Creating new Java projects with a ready-made Maven build (tests, coverage, checkstyle, Maven wrapper, Dependabot) with JStarter, specializing in Jakarta EE and Quarkus (Payara, GlassFish, Quarkus or no server). Uses the web starter at start.flowlogix.com, the `jstarter` CLI, or the `com.flowlogix.archetypes:starter` Maven archetype. Includes options such as Shiro, OmniFaces, PrimeFaces, a JPA lazy data model and Arquillian tests. |
+| [`flowlogix-base-pom`](flowlogix-base-pom/SKILL.md) | Configuring, upgrading and troubleshooting Maven builds that let a parent POM carry the build, on the base-pom family (base-pom, infra-pom for any Java project; payara-pom, glassfish-pom for Jakarta EE servers) and `com.flowlogix.depchain` dependency chains. Covers properties, profiles (server-local, server-docker, coverage), JaCoCo, Arquillian, Testcontainers, `server:dev` and adopting a parent in an existing project. |
 
 ## Layout
 
@@ -26,10 +26,6 @@ There is no root-level index file. Agents discover skills by scanning for `<skil
 ## Installation
 
 Copy or symlink the skill directories into your agent's skills location, for example:
-
-```sh
-cp -R flowlogix-new-project flowlogix-base-pom ~/.claude/skills/
-```
 
 Or use the [`skills`](https://github.com/vercel-labs/skills) CLI:
 

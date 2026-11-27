@@ -1,23 +1,16 @@
 # CLI: JStarter
 
-JStarter is the Jakarta EE Starter by Flow Logix, a command line client of start.flowlogix.com
-(Quarkus + picocli). It sends the options to the generator, so the generator alone decides which
+`jstarter` is the command line client of JStarter, the project generator at start.flowlogix.com.
+It sends the options to the generator, so the generator alone decides which
 values are valid and the result matches the web page. Source: github.com/flowlogix/apps →
 `starter-generator/cli` (artifact `starter-cli`).
 
 ## Getting it
 
-Check first: `command -v jstarter`. If it isn't installed, it can be built from source
-(needs a JDK and network access to GitHub and Maven Central):
-
-```shell
-git clone --depth 1 https://github.com/flowlogix/apps.git
-cd apps && ./mvnw -q -pl starter-generator/cli -am package -DskipTests
-java -jar starter-generator/cli/target/quarkus-app/quarkus-run.jar --help
-```
-
-Building it just to generate one project is rarely worth it; Route 2 (curl) in `SKILL.md` gives
-the same project. Prefer the CLI when it is already installed, or when the user asks for it.
+Check first: `command -v jstarter`. It is distributed through SDKMAN!, Homebrew and other package
+managers. If it isn't installed, offer to install it with the package manager the user already
+has, and install it once they agree. If they'd rather not, Route 2 (curl) in `SKILL.md` gives the
+same project.
 
 ## Usage
 
@@ -32,6 +25,8 @@ jstarter [options]
 | `-p, --package <package>` | base Java package; the group when left out |
 | `--archetypeVersion <version>` | archetype version |
 | `--baseType`, `--packagingType`, `--projectName <value>` | archetype properties, one option each |
+| `--jar`, `--war`, `--ear` | same as `--packagingType=<value>`; one at most, and not with `--packagingType` |
+| `--base`, `--infra`, `--quarkus` | same as `--baseType=<value>`; one at most, and not with `--baseType` |
 | `--projectVersion <value>` | the archetype's `version` (renamed: `--version` prints the CLI's version) |
 | `--useShiro[=<true\|false>]` and the other `use*` flags | bare flag means `true` |
 | `-o, --output-dir <dir>` | where the project directory is created; `.` by default |
@@ -54,12 +49,15 @@ jstarter -g com.acme -a orders
 
 # Backend jar on the minimal infra parent, no UI libraries, into ~/src
 jstarter -g com.acme -a billing -p com.acme.billing \
-  --baseType=infra --packagingType=jar \
+  --infra --jar \
   --usePrimeFaces=false --useLazyModel=false --useArquillianGraphene=false \
   -o ~/src
 
 # Show the request without calling the generator (useful when the generator can't be reached from here)
 jstarter -g com.acme -a orders --dry-run
+
+# Quarkus project with the default features
+jstarter -g com.acme -a orders --quarkus
 ```
 
 On success it prints the created path and `cd <dir> && ./mvnw verify`; run that to confirm.

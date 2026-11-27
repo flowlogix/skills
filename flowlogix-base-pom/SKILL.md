@@ -1,17 +1,19 @@
 ---
 name: flowlogix-base-pom
-description: Configures, upgrades and troubleshoots Maven builds on the Flow Logix parent POMs (com.flowlogix base-pom, infra-pom, payara-pom, glassfish-pom) and com.flowlogix.depchain dependency chains — overriding properties, activating profiles such as server-local, server-docker and coverage, JaCoCo coverage, Arquillian and Testcontainers integration tests, server:dev, updating versions, and adopting a Flow Logix parent in an existing project. Use this skill whenever a pom.xml has a com.flowlogix parent, or the user mentions base-pom, infra-pom, payara-pom, glassfish-pom, depchain or server:dev, even if they don't say "Flow Logix".
+description: Configures, upgrades and troubleshoots Maven builds that let a parent POM carry the build — compiler, tests, code coverage, checkstyle and release configuration — so the project's own pom.xml stays small, using the base-pom family of parent POMs by Flow Logix (com.flowlogix base-pom, infra-pom, payara-pom, glassfish-pom) and com.flowlogix.depchain dependency chains. base-pom and infra-pom suit any Java project; the server POMs specialize in Jakarta EE on Payara and GlassFish. Covers overriding properties, activating profiles such as server-local, server-docker and coverage, JaCoCo coverage, Arquillian and Testcontainers integration tests, server:dev, updating versions, and adopting the parent in an existing project. Use this skill whenever a pom.xml has a com.flowlogix parent, the user wants to move a Java project's build configuration into a shared parent POM, or mentions base-pom, infra-pom, payara-pom, glassfish-pom, depchain or server:dev, even if they don't say "Flow Logix".
 license: Apache-2.0
 compatibility: Works with any agent that supports Agent Skills and can run shell commands. Needs the project's Maven wrapper or Maven, network access to Maven Central, and a JDK at least the parent POM's maven.compiler.release (25 as of 2026-10).
 metadata:
-  source: https://github.com/flowlogix/flowlogix/tree/main/skills/flowlogix-base-pom
+  source: https://github.com/flowlogix/skills/tree/main/flowlogix-base-pom
 ---
 
-# Flow Logix parent POMs
+# Maven parent POMs (base-pom)
 
-A Flow Logix parent POM carries the build (compiler, tests, coverage, checkstyle, server
-lifecycle), so the project's own `pom.xml` stays as small as possible; anything not needed can be
-overridden or opted out.
+A parent POM from Flow Logix's base-pom family carries the build (compiler, tests, coverage,
+checkstyle, server lifecycle), so the project's own `pom.xml` stays as small as possible; anything
+not needed can be overridden or opted out. `base-pom` and `infra-pom` work for any Java project;
+`payara-pom` and `glassfish-pom` add what Jakarta EE applications need to run and be tested on an
+application server.
 
 ## Contents
 - Which situation is this?

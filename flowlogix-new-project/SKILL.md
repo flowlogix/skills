@@ -1,20 +1,21 @@
 ---
 name: flowlogix-new-project
-description: Creates new Jakarta EE projects with JStarter, the Jakarta EE Starter by Flow Logix — the start.flowlogix.com generator, the jstarter CLI or the com.flowlogix.archetypes:starter Maven archetype — on Payara, GlassFish or no application server, with options such as Shiro, OmniFaces, PrimeFaces, a JPA lazy data model and Arquillian tests. Use this skill whenever the user wants to scaffold, generate or bootstrap a new Jakarta EE, Payara or GlassFish project, mentions Flow Logix, JStarter, jstarter, start.flowlogix.com or the starter archetype, or describes an app and asks which starter options fit it.
+description: Scaffolds a new Java project built with Maven — a library, a command line tool, a REST service or a web app — with the Maven wrapper, unit and integration tests, code coverage, checkstyle and Dependabot already set up, using JStarter (the start.flowlogix.com generator, the jstarter CLI or the com.flowlogix.archetypes:starter Maven archetype). It specializes in Jakarta EE and Quarkus — Payara, GlassFish or Quarkus, with options such as Shiro, OmniFaces, PrimeFaces, a JPA lazy data model and Arquillian tests — but is not limited to them. Use this skill whenever the user wants to scaffold, generate or bootstrap a new Java or Maven project, mentions JStarter, jstarter, start.flowlogix.com, Flow Logix or the starter archetype, or describes an app and asks which starter options fit it.
 license: Apache-2.0
 compatibility: Works with any agent that supports Agent Skills and can run shell commands. Needs curl and unzip with network access to start.flowlogix.com, or Maven with access to Maven Central; a JDK 17+ for the bundled script; and, to build the generated project, a JDK at least the parent POM's maven.compiler.release (25 as of 2026-10).
 metadata:
-  source: https://github.com/flowlogix/flowlogix/tree/main/skills/flowlogix-new-project
+  source: https://github.com/flowlogix/skills/tree/main/flowlogix-new-project
 ---
 
-# Creating a Flow Logix project
+# Creating a project
 
-JStarter is the Jakarta EE Starter by Flow Logix. The generator uses the Maven archetype
+JStarter, by Flow Logix, generates a ready-to-build Maven project. It specializes in Jakarta EE and
+Quarkus applications, and also gives any other Java project a working build. The generator uses the Maven archetype
 `com.flowlogix.archetypes:starter`. start.flowlogix.com runs it server-side and returns the project
 as a zip. The web page, the `jstarter` CLI and the
 download endpoint accept the same parameters, so the same choices produce the same project. The
-project builds on a Flow Logix parent POM; changing that build later is the `flowlogix-base-pom`
-skill's job.
+project builds on a parent POM from Flow Logix's base-pom; changing that build later is the
+`flowlogix-base-pom` skill's job.
 
 ## Contents
 - Settle the choices first
@@ -36,7 +37,11 @@ prints every value it sends. Defaults change between releases, so don't quote th
 
 If they described the app, map that to options: a REST or backend-only service usually wants `jar`
 or `war` without PrimeFaces, lazy model or Graphene; a server-rendered admin app wants `war` with
-PrimeFaces and the lazy model; anything without an application server wants `base` or `infra`.
+PrimeFaces and the lazy model; anything without an application server wants `base` or `infra`, or `quarkus` to run on Quarkus.
+A plain Java library or command line tool wants `base` or `infra` with `jar` and the UI features
+(`useOmniFaces`, `usePrimeFaces`, `useLazyModel`, `useArquillianGraphene`) and `useShiro` off. The
+project still gets the Jakarta EE API at provided scope and a few configuration files such as
+`beans.xml`; they don't affect a project that doesn't use them.
 
 ## Parameters
 
@@ -53,7 +58,7 @@ Archetype properties:
 
 | Property | Values |
 |---|---|
-| `baseType` | `base`, `infra`, `payara`, `glassfish` |
+| `baseType` | `base`, `infra`, `payara`, `glassfish`, `quarkus` |
 | `packagingType` | `jar`, `war`, `ear` |
 | `projectName` | free text |
 | `version` | the project's version |
@@ -82,10 +87,14 @@ asks to pin something.
 
 - **baseType** — the parent POM (`com.flowlogix:<baseType>-pom`). `base`: minimal, any project.
   `infra`: adds tests, coverage, checkstyle, release config. `payara` / `glassfish`: `infra` plus a
-  managed application server for integration tests and `server:dev`.
+  managed application server for integration tests and `server:dev`. `quarkus`: `infra` plus the
+  Quarkus Maven plugin, `quarkus` packaging and the Flow Logix Quarkus BOM; web content goes to
+  `src/main/resources/META-INF/resources` (`web.xml` and `faces-config.xml` to
+  `src/main/resources/META-INF`), and OmniFaces / PrimeFaces become their Quarkiverse extensions,
+  which bring in MyFaces.
 - **packagingType** — `war` keeps `src/main/webapp` (Faces pages, `web.xml`, error page); `jar`
   and `ear` delete it. Integration-test deployments switch between `JavaArchive`, `WebArchive` and
-  `EnterpriseArchive` to match.
+  `EnterpriseArchive` to match. Ignored with `quarkus`, which always uses `quarkus` packaging.
 - **useShiro** — Apache Shiro (`shiro-jakarta-ee`) and `WEB-INF/shiro.ini`.
 - **useOmniFaces** — OmniFaces, and the Flow Logix library (`flowlogix-jee`, or
   `flowlogix-datamodel` with the lazy model) at compile scope; without it that library is test
@@ -108,9 +117,10 @@ where you are running, say so and give the user the exact command to run themsel
 
 ### Route 1: the CLI
 
-`jstarter` on PATH (or its `quarkus-run.jar`) validates input, refuses to overwrite an
-existing directory, unpacks and makes `mvnw` executable. Read `references/cli.md` for its options,
-examples and exit codes.
+`jstarter` on PATH validates input, refuses to overwrite an
+existing directory, unpacks and makes `mvnw` executable. `--base`, `--infra` and `--quarkus` are
+short for `--baseType=<value>`, and `--jar`, `--war` and `--ear` for `--packagingType=<value>`.
+Read `references/cli.md` for its options, examples and exit codes.
 
 ### Route 2: the download endpoint (curl)
 
@@ -171,7 +181,8 @@ non-interactive shell.
 ├── .jenkins_payara
 └── src/
     ├── main/resources/META-INF/   beans.xml, persistence.xml
-    ├── main/webapp/               (war only) index.xhtml, web.xml, faces-config.xml, error page, shiro.ini
+    ├── main/webapp/               (war only) index.xhtml, web.xml, faces-config.xml, error page, shiro.ini;
+    │                              with quarkus, moved under main/resources/META-INF
     ├── test/java/<package>/StarterTest.java       unit test (JUnit 5, AssertJ, Mockito)
     ├── test/java/<package>/its/StarterIT.java     Arquillian integration test (@AppServerLifecycle)
     ├── test/resources/            arquillian.xml, test persistence.xml
@@ -190,6 +201,7 @@ Verify instead of assuming:
 cd <artifact>
 ./mvnw verify                 # unit + integration tests
 ./mvnw package server:dev     # payara/glassfish: run with live reload
+./mvnw quarkus:dev            # quarkus: run with live reload
 ```
 
 Integration tests for `payara`/`glassfish` start a real server, so the first `verify` downloads it
@@ -198,7 +210,8 @@ and takes a few minutes. If the enforcer rejects the JDK, the project needs a ne
 
 `server:dev` is wired in by the server parent POMs (`server-common`, which declares
 `com.flowlogix.plugins:container-deploy-plugin`), so expect it to work only with the `payara` and
-`glassfish` base types; for `base` / `infra` run the app however the project deploys it.
+`glassfish` base types; `quarkus` uses `quarkus:dev` instead, and for `base` / `infra` run the app
+however the project deploys it.
 
 ## Sources
 
