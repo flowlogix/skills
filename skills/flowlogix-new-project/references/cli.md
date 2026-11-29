@@ -33,12 +33,13 @@ jstarter [options]
 | `-o, --output-dir <dir>` | where the project directory is created, `.` by default |
 | `--generator-url <url>` | generator to call, `https://start.flowlogix.com/sg/` by default |
 | `--dry-run` | print the equivalent curl command, with only the options given, and exit |
-| `--json` | on success, print only a JSON object (see "JSON output" below) |
+| `--json` | on success, print only a JSON object (see "JSON output" below). With `--help`, the options and their defaults |
 | `-h, --help`, `-V, --version` | |
 
 Options left out take the generator's defaults ("Parameters" in `SKILL.md` says where they come
 from). There is one option per archetype property, generated from the archetype's descriptor, so
-`--help` on the installed version is the authoritative list, defaults included.
+`--help` on the installed version is the authoritative list, defaults included. `--help --json` gives the
+same list for reading one value, such as `jstarter --help --json | jq -r .baseType.default`.
 
 A bare boolean flag means `true`, so turning a feature **off** always needs an explicit value:
 `--usePrimeFaces=false`.
@@ -66,8 +67,7 @@ On success it prints the created path and `cd <dir> && ./mvnw verify`. Run that 
 
 ## JSON output
 
-With `--json`, the CLI prints only a JSON object on success, without progress messages. Needs 0.5.8 or
-later (`jstarter --version`): older native executables print `{}`.
+With `--json`, the CLI prints only a JSON object on success, without progress messages.
 
 | Field | Content |
 |---|---|
@@ -78,7 +78,21 @@ later (`jstarter --version`): older native executables print `{}`.
 
 The fields are in the order their commands run. With `--dry-run` nothing is generated, so run
 `curlCommand` and `unpackCommand` before `nextStep`, from the same directory. The commands are for a
-POSIX shell. Errors are plain text on stderr, with nothing on stdout, and the exit codes below.
+POSIX shell.
+
+With `--help --json`, the object has one entry for each option of the generator, under the option's name
+without `--`:
+
+| Field | Content |
+|---|---|
+| `default` | value the generator uses when the option is left out |
+| `pattern` | regular expression the value has to match |
+| `flag` | `true` for a true or false option |
+
+Fields that don't apply are left out. `package` has no `default`, since it is `<group>.<artifact>`. It fails
+with exit code 1 if the generator can't be reached, or with `--archetypeVersion`, whose defaults aren't known.
+
+Errors are plain text on stderr, with nothing on stdout, and the exit codes below.
 
 ## Exit codes
 

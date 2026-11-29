@@ -77,10 +77,9 @@ full-featured app). Read the defaults from the source when you need them, which 
 bare `mvn archetype:generate` uses the archetype's defaults, so pass every property) and to tell the
 user what was chosen:
 
-- installed CLI: `jstarter --help` shows each option's default
-- generator: `DEFAULTS` in
-  https://raw.githubusercontent.com/flowlogix/apps/main/starter-generator/common/src/main/java/com/flowlogix/starter/common/StarterParameters.java
-  (a property it doesn't list takes the archetype's default)
+- installed CLI: `jstarter --help --json`, or `jstarter --help` as text
+- without the CLI: `curl -fsS https://start.flowlogix.com/sg/api/parameters`, which lists the archetype's
+  properties with the defaults the generator uses
 - archetype: https://raw.githubusercontent.com/flowlogix/archetype/main/src/main/resources/META-INF/maven/archetype-metadata.xml
 - after generating, the project's `pom.xml` shows what was used
 
