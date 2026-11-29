@@ -2,7 +2,7 @@
 name: flowlogix-new-project
 description: Scaffolds a new Java project built with Maven — a library, a command line tool, a REST service or a web app — with the Maven wrapper, unit and integration tests, code coverage, checkstyle and Dependabot already set up, using JStarter (the start.flowlogix.com generator, the jstarter CLI or the com.flowlogix.archetypes:starter Maven archetype). It specializes in Jakarta EE and Quarkus — Payara, GlassFish or Quarkus, with options such as Shiro, OmniFaces, PrimeFaces, a JPA lazy data model and Arquillian tests — but is not limited to them, and the result is a standard project for any company or product. Use this skill whenever the user wants to scaffold, generate or bootstrap a new Java or Maven project, mentions JStarter, jstarter, start.flowlogix.com or the starter archetype, or describes an app and asks which starter options fit it.
 license: Apache-2.0
-compatibility: Works with any agent that supports Agent Skills and can run shell commands. Needs curl and unzip with network access to start.flowlogix.com, or Maven with access to Maven Central. Also needs a JDK 17+ for the bundled script and, to build the generated project, a JDK at least the parent POM's maven.compiler.release (25 as of 2026-10).
+compatibility: Works with any agent that supports Agent Skills and can run shell commands. Needs curl and unzip with network access to start.flowlogix.com, or Maven with access to Maven Central. Building the generated project needs a JDK at least the parent POM's maven.compiler.release (25 as of 2026-10).
 metadata:
   source: https://github.com/flowlogix/skills/tree/main/skills/flowlogix-new-project
 ---
@@ -120,7 +120,7 @@ asks to pin something.
 
 Take the first route that works here. If start.flowlogix.com or Maven Central is unreachable from
 where you are running, say so and give the user the exact command to run themselves (the CLI's
-`--dry-run` or `StarterUrl.java` prints it).
+`--dry-run` prints it).
 
 ### Route 1: the CLI
 
@@ -138,16 +138,9 @@ parameters** on the path (`;name=value`), not a query string:
 https://start.flowlogix.com/sg/api/generate/;group=com.acme;artifact=orders;package=com.acme.orders;packagingType=jar
 ```
 
-Build it with the bundled script, which runs from source with no build, percent-encodes values
-(e.g. spaces in `projectName`) the same way the CLI does and prints a ready curl command:
-
-```shell
-java scripts/StarterUrl.java group=com.acme artifact=orders \
-  packagingType=jar usePrimeFaces=false useLazyModel=false useArquillianGraphene=false
-```
-
-`--url-only` prints just the URL. Run the printed curl, then unpack. The zip contains
-a top-level directory named after the artifact:
+Percent-encode the values (a space is `%20`). Download it with curl to `<artifact>.zip`, with the URL in
+quotes and `-f`, so that an error message doesn't end up in the zip. Then unpack it. The zip contains a
+top-level directory named after the artifact:
 
 ```shell
 unzip -q orders.zip && rm orders.zip

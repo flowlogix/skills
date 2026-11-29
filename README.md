@@ -38,10 +38,10 @@ claude plugin install flowlogix@flowlogix
 
 ## What the skills do
 
-The skills are instructions and one small Java program. They run nothing by themselves, collect no data and need no account. While following them, an agent may, with the permissions the user gives it:
+The skills are instructions. They run nothing by themselves, collect no data and need no account. While following them, an agent may, with the permissions the user gives it:
 
 - download a project from start.flowlogix.com, sending it the project's options, such as its Maven coordinates
-- run `jstarter`, Maven or the bundled `StarterUrl.java`, which only prints a URL
+- run `jstarter` or Maven
 - look up versions on Maven Central, and rules and scripts on GitHub
 - change files in the user's project
 
@@ -53,15 +53,14 @@ The repository is a plugin for coding agents that support [Agent Plugins](https:
 skills/<skill-name>/
 ├── SKILL.md       # Required: frontmatter (name, description) and instructions
 ├── references/    # Optional: detailed docs loaded on demand
-├── scripts/       # Optional: helper scripts
-└── evals/         # Test cases (prompt, graders, fixture files)
+└── evals/         # Test cases (prompt and graders)
 ```
 
 The skills are also published for [discovery](https://github.com/cloudflare/agent-skills-discovery-rfc) on docs.flowlogix.com. When a skill changes, raise `version` in both `plugin.json` files, and update the published copy in [docs-template](https://github.com/flowlogix/docs-template) with its `scripts/WellKnown.groovy`.
 
 ## Evals
 
-Each `skills/<skill-name>/evals/<case>/` directory holds a `prompt.md`, a `case.yaml`, markdown graders in `graders/`, and optional fixtures (`files/`, `place-files.sh`).
+Each `skills/<skill-name>/evals/<case>/` directory holds a `prompt.md`, a `case.yaml` and markdown graders in `graders/`.
 
 ## License
 
