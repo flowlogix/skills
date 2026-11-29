@@ -2,7 +2,7 @@
 name: flowlogix-new-project
 description: Scaffolds a new Java project built with Maven — a library, a command line tool, a REST service or a web app — with the Maven wrapper, unit and integration tests, code coverage, checkstyle and Dependabot already set up, using JStarter (the start.flowlogix.com generator, the jstarter CLI or the com.flowlogix.archetypes:starter Maven archetype). It specializes in Jakarta EE and Quarkus — Payara, GlassFish or Quarkus, with options such as Shiro, OmniFaces, PrimeFaces, a JPA lazy data model and Arquillian tests — but is not limited to them, and the result is a standard project for any company or product. Use this skill whenever the user wants to scaffold, generate or bootstrap a new Java or Maven project, mentions JStarter, jstarter, start.flowlogix.com or the starter archetype, or describes an app and asks which starter options fit it.
 license: Apache-2.0
-compatibility: Works with any agent that supports Agent Skills and can run shell commands. Needs curl and unzip with network access to start.flowlogix.com, or Maven with access to Maven Central. Building the generated project needs a JDK at least the parent POM's maven.compiler.release (25 as of 2026-10).
+compatibility: Works with any agent that supports Agent Skills and can run shell commands. Needs curl and unzip with network access to start.flowlogix.com, or Maven with access to Maven Central. Building the generated project needs a JDK at or above the parent POM's maven.compiler.release. Newer ones, such as 27, are fine.
 metadata:
   source: https://github.com/flowlogix/skills/tree/main/plugins/jstarter/skills/flowlogix-new-project
 ---
@@ -161,8 +161,9 @@ mvn archetype:generate -DarchetypeGroupId=com.flowlogix.archetypes -DarchetypeAr
   -DuseShiro=true -DuseOmniFaces=true -DusePrimeFaces=true -DuseLazyModel=true -DuseAgenticAI=false
 ```
 
-Run it on JDK 25: on JDK 27 the archetype plugin's Groovy fails with "Unsupported class file major
-version" and leaves a half-generated project. Omitting `-DinteractiveMode=false` makes Maven prompt for
+Not on JDK 27: the archetype plugin's Groovy fails there with "Unsupported class file major
+version" and leaves a half-generated project. Use Route 1 or 2 instead, which run Maven on the server,
+rather than looking for an older JDK. Omitting `-DinteractiveMode=false` makes Maven prompt for
 every property, which hangs a non-interactive shell.
 
 ## What gets generated
@@ -202,11 +203,26 @@ cd <artifact>
 ./mvnw quarkus:dev            # quarkus: run with live reload
 ```
 
+Build with the JDK the user has. Don't look for, install or switch to an older one, and don't lower
+`maven.compiler.release` to match one. If it is too old, the enforcer says so, and
+`./mvnw -q help:evaluate -Dexpression=maven.compiler.release -DforceStdout` shows the minimum.
+
 Integration tests for `payara`/`glassfish` start a real server, so the first `verify` downloads it
-and takes a few minutes. The server needs a JDK up to 25, and with a newer one the enforcer stops the
-build. The other base types get no `StarterIT`, since they have no server to run it. With `quarkus`,
-write `@QuarkusTest` tests instead. If the enforcer rejects the JDK, the project needs a newer one.
-`./mvnw -q help:evaluate -Dexpression=maven.compiler.release -DforceStdout` shows which one.
+and takes a few minutes. That server runs on the build's JDK, which must be in `server.jdk.range`
+(up to 25 as of parent 154). On a newer one, such as 27, every build, even `test`, stops with "Server
+requires JDK in range". Then take the first of these that applies, and add its options to the
+commands, including `server:dev`:
+
+1. **The server is already installed**, locally: `-Pserver-local`. It has to be running (port 4848 is
+   the admin port) on a JDK at or above `maven.compiler.release`. The tests deploy to it, so tell the user
+   first, and ask before starting it if it is stopped.
+2. **Docker is running:** `-Pserver-docker`, for Payara with `-Dserver.imageName=flowlogix/payara-full`,
+   which has JDK 27. The first run downloads the image. GlassFish's image has JDK 21, too old for the
+   default `maven.compiler.release`.
+3. **Neither:** `-DskipITs`. Say that the integration tests were not run, and how to run them.
+
+The other base types get no `StarterIT`, since they have no server to run it, so none of this applies.
+With `quarkus`, write `@QuarkusTest` tests instead.
 
 `server:dev` is wired in by the server parent POMs (`server-common`, which declares
 `com.flowlogix.plugins:container-deploy-plugin`), so expect it to work only with the `payara` and

@@ -1,6 +1,6 @@
 {
   "name": "jstarter",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "displayName": "Java and Jakarta EE Project Starter",
   "description": "Generate no-boilerplate Java projects, with tests and CI ready to go, and keep their Maven builds small. Specializes in Jakarta EE and Quarkus. For any company or product.",
   "author": {
