@@ -183,7 +183,7 @@ every property, which hangs a non-interactive shell.
 ├── pom.xml                  parent com.flowlogix:<baseType>-pom, flowlogix-bom (flowlogix-quarkus-bom with
 │                            quarkus), depchain integration-test
 ├── mvnw, mvnw.cmd, .mvn/    Maven wrapper, build-cache extension, settings
-├── lombok.config            (not with base)
+├── lombok.config
 ├── README.adoc              how to run, test and regenerate
 ├── .github/                 dependabot + auto-merge workflow (pinned to a commit)
 ├── .jenkins_payara
@@ -199,8 +199,8 @@ every property, which hangs a non-interactive shell.
 
 Every Java file gets the Apache License 2.0 header from `src/checkstyle/apache-header.txt`, which has no
 copyright line. Checkstyle enforces it (not with `base`), so new Java files need it too. For another
-license or a copyright line, change it in that file and in the generated Java files. Except with `base`, Lombok is on the classpath with a
-generated `lombok.config`. Prefer it over handwritten boilerplate, matching the generated code's style.
+license or a copyright line, change it in that file and in the generated Java files. Except with `base`,
+Lombok is on the classpath. Prefer it over handwritten boilerplate, matching the generated code's style.
 
 ## After generating
 
