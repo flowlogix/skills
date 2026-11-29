@@ -1,5 +1,6 @@
 {
   "name": "flowlogix",
+  "version": "1.0.0",
   "displayName": "Flow Logix Java and Maven",
   "description": "Generate no-boilerplate Java projects, with tests and CI ready to go, and keep their Maven builds small. Specializes in Jakarta EE and Quarkus. For any company or product.",
   "author": {

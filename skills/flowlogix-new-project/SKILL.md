@@ -155,9 +155,6 @@ unzip -q orders.zip && rm orders.zip
 
 On error the endpoint answers `400` with a plain-text reason (bad value) or `500` with Maven's output.
 
-The shortest forms in the project READMEs also work:
-`curl -sSL https://start.flowlogix.com/generate -o starter.zip`.
-
 ### Route 3: mvn archetype:generate
 
 Needs Maven and Maven Central, not start.flowlogix.com. Pass every property, since the archetype's

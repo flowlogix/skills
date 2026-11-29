@@ -18,13 +18,7 @@ With [Node.js](https://nodejs.org) 22.20 or newer, using the [`skills`](https://
 npx skills add flowlogix/skills
 ```
 
-With neither, download them. Most coding agents read `.agents/skills`. For Claude Code, use `.claude/skills` instead:
-
-```sh
-SKILLS=.agents/skills
-mkdir -p $SKILLS && curl -fsSL https://github.com/flowlogix/skills/archive/main.tar.gz |
-    tar -xz -C $SKILLS --strip-components 2 skills-main/skills
-```
+With neither, see the [documentation](https://docs.flowlogix.com/skills#section-installation).
 
 Or ask your coding agent: "Install the skills from https://github.com/flowlogix/skills".
 
@@ -63,11 +57,7 @@ skills/<skill-name>/
 └── evals/         # Test cases (prompt, graders, fixture files)
 ```
 
-`scripts/WellKnown.groovy` publishes the skills for [discovery](https://github.com/cloudflare/agent-skills-discovery-rfc) on docs.flowlogix.com. Run it with [Groovy](https://groovy-lang.org) when a skill changes, with a checkout of [docs-template](https://github.com/flowlogix/docs-template), and commit the result there:
-
-```sh
-groovy scripts/WellKnown.groovy ../docs-template/assets/.well-known/agent-skills
-```
+The skills are also published for [discovery](https://github.com/cloudflare/agent-skills-discovery-rfc) on docs.flowlogix.com. When a skill changes, raise `version` in both `plugin.json` files, and update the published copy in [docs-template](https://github.com/flowlogix/docs-template) with its `scripts/WellKnown.groovy`.
 
 ## Evals
 
