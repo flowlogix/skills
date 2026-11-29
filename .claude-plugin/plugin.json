@@ -1,0 +1,21 @@
+{
+  "name": "flowlogix",
+  "displayName": "Flow Logix Java and Maven",
+  "description": "Generate no-boilerplate Java projects, with tests and CI ready to go, and keep their Maven builds small. Specializes in Jakarta EE and Quarkus. For any company or product.",
+  "author": {
+    "name": "Flow Logix, Inc.",
+    "url": "https://flowlogix.com"
+  },
+  "homepage": "https://docs.flowlogix.com/skills",
+  "repository": "https://github.com/flowlogix/skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "java",
+    "maven",
+    "jakarta-ee",
+    "quarkus",
+    "payara",
+    "glassfish",
+    "project-generator"
+  ]
+}

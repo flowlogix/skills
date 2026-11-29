@@ -54,7 +54,6 @@ public class StarterUrl {
                 parameters.put(arg.substring(0, separator).trim(), arg.substring(separator + 1));
             }
         }
-        defaultPackageToGroup(parameters);
 
         String url = url(endpoint, parameters);
         if (urlOnly) {
@@ -74,19 +73,11 @@ public class StarterUrl {
                 .collect(Collectors.joining());
     }
 
-    /** Like the CLI: without a package, use the group rather than the generator's own default. */
-    private static void defaultPackageToGroup(Map<String, String> parameters) {
-        String group = parameters.get("group");
-        if (isBlank(parameters.get("package")) && !isBlank(group)) {
-            parameters.put("package", group);
-        }
-    }
-
     private static boolean isBlank(String value) {
         return value == null || value.isBlank();
     }
 
-    /** Percent-encodes a matrix parameter value; in a path, '+' would not mean a space. */
+    /** Percent-encodes a matrix parameter value. In a path, '+' would not mean a space. */
     private static String encode(String value) {
         return URLEncoder.encode(value, StandardCharsets.UTF_8).replace("+", "%20");
     }
