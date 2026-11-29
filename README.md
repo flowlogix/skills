@@ -1,6 +1,6 @@
 # Flow Logix Agent Skills
 
-[Agent Skills](https://agentskills.io) for creating and maintaining Java projects built with Maven, for any company or product, using tools by [Flow Logix](https://github.com/flowlogix/flowlogix): the JStarter project generator (web, CLI and Maven archetype), the base-pom family of parent POMs, and depchain dependency chains. They specialize in Jakarta EE and Quarkus, but are not limited to them.
+[Agent Skills](https://agentskills.io) by [Flow Logix](https://flowlogix.com), for any company or product.
 
 ## Installation
 
@@ -26,41 +26,35 @@ As a Claude Code plugin:
 
 ```sh
 claude plugin marketplace add flowlogix/skills
-claude plugin install flowlogix@flowlogix
+claude plugin install jstarter@flowlogix
 ```
 
-## Skills
+## Plugins
 
-| Skill | Covers |
-|-------|--------|
-| [`flowlogix-new-project`](skills/flowlogix-new-project/SKILL.md) | Creating new Java projects with a ready-made Maven build (tests, coverage, checkstyle, Maven wrapper, Dependabot) with JStarter, specializing in Jakarta EE and Quarkus (Payara, GlassFish, Quarkus or no server). Uses the web starter at start.flowlogix.com, the `jstarter` CLI, or the `com.flowlogix.archetypes:starter` Maven archetype. Includes options such as Shiro, OmniFaces, PrimeFaces, a JPA lazy data model and Arquillian tests. |
-| [`flowlogix-base-pom`](skills/flowlogix-base-pom/SKILL.md) | Configuring, upgrading and troubleshooting Maven builds that let a parent POM carry the build, on the base-pom family (base-pom, infra-pom for any Java project, payara-pom, glassfish-pom for Jakarta EE servers, quarkus-pom for Quarkus) and `com.flowlogix.depchain` dependency chains. Covers properties, profiles (server-local, server-docker, native, coverage), JaCoCo, Arquillian, Testcontainers, `server:dev` and adopting a parent in an existing project. |
-
-## What the skills do
-
-The skills are instructions. They run nothing by themselves, collect no data and need no account. While following them, an agent may, with the permissions the user gives it:
-
-- download a project from start.flowlogix.com, sending it the project's options, such as its Maven coordinates
-- run `jstarter` or Maven
-- look up versions on Maven Central, and rules and scripts on GitHub
-- change files in the user's project
+| Plugin | Skills |
+|--------|--------|
+| [`jstarter`](plugins/jstarter) | [`flowlogix-new-project`](plugins/jstarter/skills/flowlogix-new-project/SKILL.md) and [`flowlogix-base-pom`](plugins/jstarter/skills/flowlogix-base-pom/SKILL.md): generate no-boilerplate Java projects, and keep their Maven builds small |
 
 ## Layout
 
-The repository is a plugin for coding agents that support [Agent Plugins](https://agent-plugins.org) (`plugin.json`) and for Claude Code (`.claude-plugin/`). Each skill is a self-contained directory:
+Each plugin is for coding agents that support [Agent Plugins](https://agent-plugins.org) (`plugin.json`) and for Claude Code (`.claude-plugin/`). Each of its skills is a self-contained directory:
 
 ```
-skills/<skill-name>/
-├── SKILL.md       # Required: frontmatter (name, description) and instructions
-├── references/    # Optional: detailed docs loaded on demand
-└── evals/         # Test cases (prompt and graders)
+plugins/<plugin>/
+├── README.md
+├── plugin.json
+├── .claude-plugin/
+└── skills/<skill-name>/
+    ├── SKILL.md       # Required: frontmatter (name, description) and instructions
+    ├── references/    # Optional: detailed docs loaded on demand
+    └── evals/         # Test cases (prompt and graders)
 ```
 
-The skills are also published for [discovery](https://github.com/cloudflare/agent-skills-discovery-rfc) on docs.flowlogix.com. When a skill changes, raise `version` in both `plugin.json` files, and update the published copy in [docs-template](https://github.com/flowlogix/docs-template) with its `scripts/WellKnown.groovy`.
+The skills are also published for [discovery](https://github.com/cloudflare/agent-skills-discovery-rfc) on docs.flowlogix.com. When a skill changes, raise `version` in both of its plugin's `plugin.json` files, and update the published copy in [docs-template](https://github.com/flowlogix/docs-template) with its `scripts/WellKnown.groovy`.
 
 ## Evals
 
-Each `skills/<skill-name>/evals/<case>/` directory holds a `prompt.md`, a `case.yaml` and markdown graders in `graders/`.
+Each `evals/<case>/` directory holds a `prompt.md`, a `case.yaml` and markdown graders in `graders/`.
 
 ## License
 

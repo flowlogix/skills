@@ -4,7 +4,7 @@ description: Scaffolds a new Java project built with Maven — a library, a comm
 license: Apache-2.0
 compatibility: Works with any agent that supports Agent Skills and can run shell commands. Needs curl and unzip with network access to start.flowlogix.com, or Maven with access to Maven Central. Building the generated project needs a JDK at least the parent POM's maven.compiler.release (25 as of 2026-10).
 metadata:
-  source: https://github.com/flowlogix/skills/tree/main/skills/flowlogix-new-project
+  source: https://github.com/flowlogix/skills/tree/main/plugins/jstarter/skills/flowlogix-new-project
 ---
 
 # Creating a project
