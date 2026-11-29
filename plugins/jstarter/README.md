@@ -26,6 +26,8 @@ The skills are instructions. They run nothing by themselves, collect no data and
 - look up versions on Maven Central, and rules and scripts on GitHub
 - change files in the user's project
 
+See the [privacy policy](https://docs.flowlogix.com/privacy).
+
 ## License
 
 [Apache License 2.0](https://github.com/flowlogix/skills/blob/main/LICENSE)

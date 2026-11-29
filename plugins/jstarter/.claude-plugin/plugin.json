@@ -1,6 +1,6 @@
 {
   "name": "jstarter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "Java and Jakarta EE Project Starter",
   "description": "Generate no-boilerplate Java projects, with tests and CI ready to go, and keep their Maven builds small. Specializes in Jakarta EE and Quarkus. For any company or product.",
   "author": {
@@ -11,6 +11,7 @@
   "repository": "https://github.com/flowlogix/skills",
   "documentationUrl": "https://docs.flowlogix.com/skills",
   "supportUrl": "https://github.com/flowlogix/skills/issues",
+  "privacyPolicyUrl": "https://docs.flowlogix.com/privacy",
   "license": "Apache-2.0",
   "keywords": [
     "java",
