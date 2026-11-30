@@ -118,19 +118,44 @@ asks to pin something.
 
 ## Generating: pick a route
 
-Take the first route that works here. If start.flowlogix.com or Maven Central is unreachable from
-where you are running, say so and give the user the exact command to run themselves (the CLI's
-`--dry-run` prints it).
+Take the first route that works here, skipping any that the user rules out.
+
+If no route works, say what happened with each one. If start.flowlogix.com or Maven Central is unreachable
+from where you are running, give the user the exact command to run themselves (the CLI's `--dry-run`
+prints it).
 
 ### Route 1: the CLI
 
-Check with `command -v jstarter`. If it isn't installed, try to install it, as "Getting it" in
-`references/cli.md` describes. If that doesn't work, go on to Route 2.
+Read `references/cli.md` first. It has the check for what is there, the install methods, and the CLI's options,
+examples and exit codes.
 
-`jstarter` validates input, refuses to overwrite an
-existing directory, unpacks and makes `mvnw` executable. `--base`, `--infra` and `--quarkus` are
-short for `--baseType=<value>`, and `--jar`, `--war` and `--ear` for `--packagingType=<value>`.
-Read `references/cli.md` for its options, examples and exit codes.
+If `jstarter` is already installed, use it. Otherwise install it, unless the user said not to install anything.
+Don't ask first. Try every method that applies here, in this order, until one works:
+
+1. System-wide package managers, the best way, though they can need admin rights
+2. Per-user tools, which install into the user's home directory without admin rights
+
+What to do when one doesn't work depends on whether the command ran:
+
+- **It ran and failed**, such as Homebrew reporting that its directories are not writable: normal for a
+  system-wide method where the user has no admin rights. Go on to the next method without asking, and don't
+  fix the failed one (no `chown`, no rerun with `sudo`). When none is left, go on to Route 2.
+- **The agent's permission system denied it, so it never ran:** stop installing, and don't try the other
+  methods, as the denial may be about installing at all. Ask the user once, with the question below. If they
+  can't be asked, go on to Route 2.
+- **The user declines:** go on to Route 2, and don't ask again.
+
+Ask whether to install, not which method to use. Quote the reason for the denial, and offer two choices:
+
+- **Install jstarter:** "Tries `<first command>`, then `<next command>` if that fails", with every method that
+  applies
+- **Don't install:** download the project with Route 2
+
+A yes covers all the methods listed, including the next one when one fails. If an install is denied again after
+a yes, go on to Route 2. The user can also name one method, and then only that one is used.
+
+In the final message, say what was installed, which methods failed or were denied, with the reason, and which
+were not tried, with their commands.
 
 ### Route 2: the download endpoint (curl)
 

@@ -7,18 +7,41 @@ values are valid and the result matches the web page. Source: github.com/flowlog
 
 ## Getting it
 
-Check first: `command -v jstarter`. If it isn't installed, try to install it, with the first of these
-that the user already has:
+"Route 1: the CLI" in `SKILL.md` says when to install it, and what to do when a method fails or is denied.
 
-1. Homebrew (Linux, or macOS on Apple silicon): `brew install flowlogix/tap/jstarter`
-2. JBang, with Java 25 or newer: `jbang app install jstarter@flowlogix`
-3. APT or DNF: the commands are on https://docs.flowlogix.com/jstarter-cli#section-install. They add a
-   package repository and need root, so ask the user first.
+Check what is there, with exactly this, on its own (missing tools make it exit non-zero, which is fine):
 
-Tell the user what was installed, and check it with `jstarter --help`. If JBang's isn't found on PATH, call
-it as `~/.jbang/bin/jstarter`. Don't install a package manager or Java for this, and don't retry or
-troubleshoot a failed install. It is not available from SDKMAN! yet. If none of these applies, the install
-fails or the user would rather not, Route 2 (curl) in `SKILL.md` gives the same project.
+```shell
+command -v jstarter brew apt dnf jbang java; ls ~/.jbang/bin/jstarter ~/.sdkman/bin/sdkman-init.sh; java -version
+```
+
+`jstarter` on PATH or as `~/.jbang/bin/jstarter` is already installed. Otherwise, the methods in order:
+
+| Method | Where | Command |
+|---|---|---|
+| Homebrew (Linux, or macOS on Apple silicon) | system-wide | `brew install flowlogix/tap/jstarter` |
+| APT, DNF | system-wide | https://docs.flowlogix.com/jstarter-cli#section-install |
+| JBang, with Java 25 or newer | per-user | `jbang app install jstarter@flowlogix` |
+| SDKMAN! without JBang, with Java 25 or newer | per-user | install JBang as below, then `~/.sdkman/candidates/jbang/current/bin/jbang app install jstarter@flowlogix` |
+
+```shell
+bash -c 'source ~/.sdkman/bin/sdkman-init.sh && sdk install jbang'
+```
+
+The docs page is the authority on supported platforms and install commands. Run each command on its own, not
+chained to other steps.
+
+The APT and DNF commands on that page use `sudo`. When already root, leave `sudo` out. Otherwise run
+`sudo -n true` first, and if it fails, go on to the next method. If it works, run the commands with `sudo -n`
+in place of `sudo`, which needs no password and fails instead of prompting. Never ask for a password, or pass
+one to `sudo`. The other methods don't need `sudo`, so don't use it with them.
+
+Check the install with `jstarter --help`. If JBang's isn't found on PATH, call it as `~/.jbang/bin/jstarter`.
+Don't install Java or a package manager for this, other than JBang through an SDKMAN! that is already there.
+`jstarter` itself is not available from SDKMAN! yet.
+
+It validates input, refuses to overwrite an existing directory, unpacks the project and makes `mvnw`
+executable.
 
 ## Usage
 
