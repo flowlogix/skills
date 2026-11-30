@@ -153,13 +153,12 @@ Ask whether to install, not which method to use, and offer two choices:
   applies
 - **Don't install:** download the project with Route 2
 
-If APT or DNF applies, say that it uses root and adds the Flow Logix package repository and signing key, which
-stay on the system.
-
 A yes covers all the methods listed, including the next one when one fails. The user can also name one method, and then only that one is used.
 
 In the final message, say what was installed, which methods failed or were denied, with the reason, and which
-were not tried, with their commands. If no method applied, link the install instructions.
+were not tried, with their commands. If `jstarter` wasn't installed, unless the user said not to install anything,
+link https://docs.flowlogix.com/jstarter-cli#section-install, which also covers APT and DNF. If APT or DNF is
+there, also show its commands, as "APT and DNF" in `references/cli.md` describes, for the user to run.
 
 ### Route 2: the download endpoint (curl)
 

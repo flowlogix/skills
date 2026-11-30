@@ -20,38 +20,12 @@ command -v jstarter brew apt-get dnf jbang java; ls ~/.jbang/bin/jstarter; java 
 | Method | Where | Command |
 |---|---|---|
 | Homebrew (Linux, or macOS on Apple silicon) | system-wide | `brew install flowlogix/tap/jstarter` |
-| APT, DNF | system-wide | see "APT and DNF" below |
 | JBang, with Java 25 or newer | per-user | `jbang app install jstarter@flowlogix` |
 
 https://docs.flowlogix.com/jstarter-cli#section-install is the authority on supported platforms and install
 commands. Run each command on its own, not chained to other steps.
 
-### APT and DNF
-
-These add the Flow Logix package repository and its signing key, both of which come with this skill, in
-`references/packages`. Don't download them. They need root. When already root, leave `sudo -n` out. Otherwise
-run `sudo -n true` first, and if it fails, go on to the next method. Never ask for a password, or pass one to
-`sudo`. The other methods don't need `sudo`, so don't use it with them. Run these from this skill's directory.
-
-APT, for Debian 12 or Ubuntu 22.04 and newer:
-
-```shell
-sudo -n install -D -m 644 references/packages/flowlogix.asc /etc/apt/keyrings/flowlogix.asc
-sudo -n install -m 644 references/packages/jstarter.list /etc/apt/sources.list.d/jstarter.list
-sudo -n apt-get update
-sudo -n apt-get install -y jstarter
-```
-
-DNF, for RHEL, Rocky Linux or AlmaLinux 9 and newer, Amazon Linux 2023 or Fedora:
-
-```shell
-sudo -n install -D -m 644 references/packages/flowlogix.asc /etc/pki/rpm-gpg/RPM-GPG-KEY-flowlogix
-sudo -n install -m 644 references/packages/jstarter.repo /etc/yum.repos.d/jstarter.repo
-sudo -n dnf install -y jstarter
-```
-
-### After installing
-
+The methods above don't need `sudo`, so don't use it with them.
 
 Check the install with `jstarter --help`. If JBang's isn't found on PATH, call it as `~/.jbang/bin/jstarter`.
 Don't install Java, JBang or a package manager for this.
@@ -59,6 +33,13 @@ Don't install Java, JBang or a package manager for this.
 
 It validates input, refuses to overwrite an existing directory, unpacks the project and makes `mvnw`
 executable.
+
+### APT and DNF
+
+These need a package repository and `sudo`, so the user runs them, and the agent doesn't. On Linux with APT or
+DNF, read the page above and show the user the commands for the one that is there, exactly as the page has
+them, saying that they come from that page, use root, and add a package repository. Show only commands from
+that section of the page. If the page can't be read, the link is enough. Don't write the commands from memory.
 
 ## Usage
 
