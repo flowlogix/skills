@@ -22,10 +22,23 @@ See the [documentation](https://docs.flowlogix.com/skills) for other coding agen
 The skills are instructions. They run nothing by themselves, collect no data and need no account. While following them, an agent may, with the permissions the user gives it:
 
 - download a project from start.flowlogix.com, sending it the project's options, such as its Maven coordinates
-- install the `jstarter` CLI, with a package manager the user already has, or JBang through their SDKMAN!
+- install the `jstarter` CLI once, if the user agrees, as below
 - run `jstarter` or Maven
 - look up versions on Maven Central, and rules and scripts on GitHub
 - change files in the user's project
+
+### Optional set-up: the CLI
+
+If the `jstarter` CLI is missing, the agent asks before installing it. It uses tools the user already has, and tries these in order:
+
+| Package | Source | Command |
+|---------|--------|---------|
+| `jstarter` | Homebrew tap [`flowlogix/tap`](https://github.com/flowlogix/homebrew-tap) | `brew install flowlogix/tap/jstarter` |
+| `jstarter` | Flow Logix APT repository, `dl.flowlogix.com/apt/jstarter` | `apt-get install jstarter` |
+| `jstarter` | Flow Logix DNF repository, `dl.flowlogix.com/dnf/jstarter` | `dnf install jstarter` |
+| `jstarter` | Flow Logix JBang catalog, `flowlogix` | `jbang app install jstarter@flowlogix` |
+
+These install the current release. Without the CLI, the project comes from start.flowlogix.com instead. APT and DNF are used only as root or with a `sudo` that needs no password. They first add the repository and its signing key, from the files in [`references/packages`](skills/flowlogix-new-project/references/packages), which stay on the system so that updates work. See also the [install instructions](https://docs.flowlogix.com/jstarter-cli#section-install).
 
 See the [privacy policy](https://docs.flowlogix.com/privacy).
 

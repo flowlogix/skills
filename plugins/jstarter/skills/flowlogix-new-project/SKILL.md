@@ -129,11 +129,14 @@ prints it).
 Read `references/cli.md` first. It has the check for what is there, the install methods, and the CLI's options,
 examples and exit codes.
 
-If `jstarter` is already installed, use it. Otherwise install it, unless the user said not to install anything.
-Don't ask first. Try every method that applies here, in this order, until one works:
+If `jstarter` is already installed, use it. Otherwise ask the user once, with the question below, unless they
+asked for the CLI to be installed or said not to install anything. Don't install without a yes. If they can't
+be asked, or no method applies, go on to Route 2. After a yes, try every method that applies here, in this order, until one works:
 
 1. System-wide package managers, the best way, though they can need admin rights
 2. Per-user tools, which install into the user's home directory without admin rights
+
+The commands are in `references/cli.md`. Run only those.
 
 What to do when one doesn't work depends on whether the command ran:
 
@@ -141,21 +144,22 @@ What to do when one doesn't work depends on whether the command ran:
   system-wide method where the user has no admin rights. Go on to the next method without asking, and don't
   fix the failed one (no `chown`, no rerun with `sudo`). When none is left, go on to Route 2.
 - **The agent's permission system denied it, so it never ran:** stop installing, and don't try the other
-  methods, as the denial may be about installing at all. Ask the user once, with the question below. If they
-  can't be asked, go on to Route 2.
+  methods, as the denial may be about installing at all. Go on to Route 2.
 - **The user declines:** go on to Route 2, and don't ask again.
 
-Ask whether to install, not which method to use. Quote the reason for the denial, and offer two choices:
+Ask whether to install, not which method to use, and offer two choices:
 
 - **Install jstarter:** "Tries `<first command>`, then `<next command>` if that fails", with every method that
   applies
 - **Don't install:** download the project with Route 2
 
-A yes covers all the methods listed, including the next one when one fails. If an install is denied again after
-a yes, go on to Route 2. The user can also name one method, and then only that one is used.
+If APT or DNF applies, say that it uses root and adds the Flow Logix package repository and signing key, which
+stay on the system.
+
+A yes covers all the methods listed, including the next one when one fails. The user can also name one method, and then only that one is used.
 
 In the final message, say what was installed, which methods failed or were denied, with the reason, and which
-were not tried, with their commands.
+were not tried, with their commands. If no method applied, link the install instructions.
 
 ### Route 2: the download endpoint (curl)
 
@@ -177,7 +181,7 @@ unzip -q orders.zip && rm orders.zip
 On error the endpoint answers `400` with a plain-text reason (bad value) or `500` with Maven's output.
 
 Options left out take the generator's defaults. To see them before generating, or the valid values, use
-`curl -fsS https://start.flowlogix.com/sg/api/parameters`. It returns a JSON array with `key`,
+the command under "Parameters". It returns a JSON array with `key`,
 `defaultValue`, `flag` (`true` for a true or false option) and, for some, `validationRegex`.
 
 ### Route 3: mvn archetype:generate

@@ -1,0 +1,1 @@
+deb [signed-by=/etc/apt/keyrings/flowlogix.asc] https://dl.flowlogix.com/apt/jstarter ./

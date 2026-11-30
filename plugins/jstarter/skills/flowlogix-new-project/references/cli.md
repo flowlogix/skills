@@ -7,12 +7,12 @@ values are valid and the result matches the web page. Source: github.com/flowlog
 
 ## Getting it
 
-"Route 1: the CLI" in `SKILL.md` says when to install it, and what to do when a method fails or is denied.
+"Route 1: the CLI" in `SKILL.md` says when to install it (only after the user agrees), and what to do when a method fails or is denied.
 
 Check what is there, with exactly this, on its own (missing tools make it exit non-zero, which is fine):
 
 ```shell
-command -v jstarter brew apt dnf jbang java; ls ~/.jbang/bin/jstarter ~/.sdkman/bin/sdkman-init.sh; java -version
+command -v jstarter brew apt-get dnf jbang java; ls ~/.jbang/bin/jstarter; java -version
 ```
 
 `jstarter` on PATH or as `~/.jbang/bin/jstarter` is already installed. Otherwise, the methods in order:
@@ -20,24 +20,41 @@ command -v jstarter brew apt dnf jbang java; ls ~/.jbang/bin/jstarter ~/.sdkman/
 | Method | Where | Command |
 |---|---|---|
 | Homebrew (Linux, or macOS on Apple silicon) | system-wide | `brew install flowlogix/tap/jstarter` |
-| APT, DNF | system-wide | https://docs.flowlogix.com/jstarter-cli#section-install |
+| APT, DNF | system-wide | see "APT and DNF" below |
 | JBang, with Java 25 or newer | per-user | `jbang app install jstarter@flowlogix` |
-| SDKMAN! without JBang, with Java 25 or newer | per-user | install JBang as below, then `~/.sdkman/candidates/jbang/current/bin/jbang app install jstarter@flowlogix` |
+
+https://docs.flowlogix.com/jstarter-cli#section-install is the authority on supported platforms and install
+commands. Run each command on its own, not chained to other steps.
+
+### APT and DNF
+
+These add the Flow Logix package repository and its signing key, both of which come with this skill, in
+`references/packages`. Don't download them. They need root. When already root, leave `sudo -n` out. Otherwise
+run `sudo -n true` first, and if it fails, go on to the next method. Never ask for a password, or pass one to
+`sudo`. The other methods don't need `sudo`, so don't use it with them. Run these from this skill's directory.
+
+APT, for Debian 12 or Ubuntu 22.04 and newer:
 
 ```shell
-bash -c 'source ~/.sdkman/bin/sdkman-init.sh && sdk install jbang'
+sudo -n install -D -m 644 references/packages/flowlogix.asc /etc/apt/keyrings/flowlogix.asc
+sudo -n install -m 644 references/packages/jstarter.list /etc/apt/sources.list.d/jstarter.list
+sudo -n apt-get update
+sudo -n apt-get install -y jstarter
 ```
 
-The docs page is the authority on supported platforms and install commands. Run each command on its own, not
-chained to other steps.
+DNF, for RHEL, Rocky Linux or AlmaLinux 9 and newer, Amazon Linux 2023 or Fedora:
 
-The APT and DNF commands on that page use `sudo`. When already root, leave `sudo` out. Otherwise run
-`sudo -n true` first, and if it fails, go on to the next method. If it works, run the commands with `sudo -n`
-in place of `sudo`, which needs no password and fails instead of prompting. Never ask for a password, or pass
-one to `sudo`. The other methods don't need `sudo`, so don't use it with them.
+```shell
+sudo -n install -D -m 644 references/packages/flowlogix.asc /etc/pki/rpm-gpg/RPM-GPG-KEY-flowlogix
+sudo -n install -m 644 references/packages/jstarter.repo /etc/yum.repos.d/jstarter.repo
+sudo -n dnf install -y jstarter
+```
+
+### After installing
+
 
 Check the install with `jstarter --help`. If JBang's isn't found on PATH, call it as `~/.jbang/bin/jstarter`.
-Don't install Java or a package manager for this, other than JBang through an SDKMAN! that is already there.
+Don't install Java, JBang or a package manager for this.
 `jstarter` itself is not available from SDKMAN! yet.
 
 It validates input, refuses to overwrite an existing directory, unpacks the project and makes `mvnw`
