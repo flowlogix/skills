@@ -7,11 +7,18 @@ values are valid and the result matches the web page. Source: github.com/flowlog
 
 ## Getting it
 
-Check first: `command -v jstarter`. It is distributed through Homebrew, APT and DNF repositories, and
-JBang. The commands for each platform are on https://docs.flowlogix.com/jstarter-cli#section-install. It
-is not available from SDKMAN! yet. If it isn't installed, offer to install it with the package manager
-the user already has, and install it once they agree. If they'd rather not, Route 2 (curl) in
-`SKILL.md` gives the same project.
+Check first: `command -v jstarter`. If it isn't installed, try to install it, with the first of these
+that the user already has:
+
+1. Homebrew (Linux, or macOS on Apple silicon): `brew install flowlogix/tap/jstarter`
+2. JBang, with Java 25 or newer: `jbang app install jstarter@flowlogix`
+3. APT or DNF: the commands are on https://docs.flowlogix.com/jstarter-cli#section-install. They add a
+   package repository and need root, so ask the user first.
+
+Tell the user what was installed, and check it with `jstarter --help`. If JBang's isn't found on PATH, call
+it as `~/.jbang/bin/jstarter`. Don't install a package manager or Java for this, and don't retry or
+troubleshoot a failed install. It is not available from SDKMAN! yet. If none of these applies, the install
+fails or the user would rather not, Route 2 (curl) in `SKILL.md` gives the same project.
 
 ## Usage
 

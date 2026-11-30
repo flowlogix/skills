@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jstarter",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Generate no-boilerplate Java projects, with tests and CI ready to go, and keep their Maven builds small. Specializes in Jakarta EE and Quarkus. For any company or product.",
   "author": {
     "name": "Flow Logix, Inc.",

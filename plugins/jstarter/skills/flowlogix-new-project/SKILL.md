@@ -124,7 +124,10 @@ where you are running, say so and give the user the exact command to run themsel
 
 ### Route 1: the CLI
 
-`jstarter` on PATH validates input, refuses to overwrite an
+Check with `command -v jstarter`. If it isn't installed, try to install it, as "Getting it" in
+`references/cli.md` describes. If that doesn't work, go on to Route 2.
+
+`jstarter` validates input, refuses to overwrite an
 existing directory, unpacks and makes `mvnw` executable. `--base`, `--infra` and `--quarkus` are
 short for `--baseType=<value>`, and `--jar`, `--war` and `--ear` for `--packagingType=<value>`.
 Read `references/cli.md` for its options, examples and exit codes.
@@ -147,6 +150,10 @@ unzip -q orders.zip && rm orders.zip
 ```
 
 On error the endpoint answers `400` with a plain-text reason (bad value) or `500` with Maven's output.
+
+Options left out take the generator's defaults. To see them before generating, or the valid values, use
+`curl -fsS https://start.flowlogix.com/sg/api/parameters`. It returns a JSON array with `key`,
+`defaultValue`, `flag` (`true` for a true or false option) and, for some, `validationRegex`.
 
 ### Route 3: mvn archetype:generate
 

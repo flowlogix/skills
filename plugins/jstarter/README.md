@@ -22,6 +22,7 @@ See the [documentation](https://docs.flowlogix.com/skills) for other coding agen
 The skills are instructions. They run nothing by themselves, collect no data and need no account. While following them, an agent may, with the permissions the user gives it:
 
 - download a project from start.flowlogix.com, sending it the project's options, such as its Maven coordinates
+- install the `jstarter` CLI, with a package manager the user already has
 - run `jstarter` or Maven
 - look up versions on Maven Central, and rules and scripts on GitHub
 - change files in the user's project
