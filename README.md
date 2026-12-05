@@ -1,6 +1,8 @@
 # Flow Logix Agent Skills
 
 [Agent Skills](https://agentskills.io) by [Flow Logix](https://flowlogix.com), for any company or product.
+Your coding agent creates projects and maintains their builds without generating boilerplate in the first place.  
+Part of Flow Logix: No-Boilerplate Java. Documentation: [docs.flowlogix.com/skills](https://docs.flowlogix.com/skills)
 
 ## Installation
 
