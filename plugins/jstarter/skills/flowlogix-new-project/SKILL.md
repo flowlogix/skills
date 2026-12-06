@@ -229,6 +229,14 @@ Lombok is on the classpath. Prefer it over handwritten boilerplate, matching the
 
 ## After generating
 
+Before the first Maven command, check `command -v mvnd`. If `mvnd` (the Maven Daemon) is on PATH, ask the
+user once whether to use it, as it makes builds much faster. If it isn't, use `./mvnw` without asking.
+If they say yes, run `mvnd --raw-streams` wherever this skill says
+`./mvnw` (without `--raw-streams`, `help:evaluate` prints nothing). Exception: start an application server
+that should keep running with `./mvnw` (for example `./mvnw server:start`), because a server started by
+`mvnd` stops when that `mvnd` command is stopped. If the build rejects the Maven version `mvnd` bundles
+(`mvnd --version` shows it), use `./mvnw`.
+
 Verify instead of assuming:
 
 ```shell
